@@ -1,0 +1,49 @@
+{
+  "name": "product-platform",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build",
+    "postbuild": "node scripts/prepare-standalone.mjs",
+    "start": "node server.js",
+    "lint": "eslint",
+    "prisma:generate": "prisma generate"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "bcryptjs": "^3.0.3",
+    "date-fns": "^4.4.0",
+    "firebase": "^13.5.1",
+    "firebase-admin": "^14.7.0",
+    "jose": "^6.3.1",
+    "lucide-react": "^1.96.0",
+    "next": "16.5.3",
+    "nodemailer": "^11.4.1",
+    "pdf-lib": "^1.17.1",
+    "postcss": "^8.5.35",
+    "prisma": "^6.19.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "^3.11.3",
+    "sonner": "^2.0.8",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tsx": "^4.23.16"
+  }
+}

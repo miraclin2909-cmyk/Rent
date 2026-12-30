@@ -1,0 +1,20 @@
+# Exclude VCS, secrets, dev/build caches, and local-only artifacts from Cloud Run --no-build upload (250 MiB limit)
+.git/
+.gitignore
+.env
+.env.*
+!.env.example
+.next/cache/
+node_modules/.cache/
+.cache/
+.turbo/
+coverage/
+*.map
+*.d.ts
+*.tsbuildinfo
+public/uploads/
+scripts/
+src/lib/firestore-seed-data.json.bak
+prisma/migrations/
+*.log
+.DS_Store

@@ -1,0 +1,525 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoleName {
+  CUSTOMER
+  ADMIN
+  SUPER_ADMIN
+  WAREHOUSE
+  ACCOUNTS
+  TECH_OPS
+}
+
+enum RentalBasis {
+  DAILY
+  WEEKLY
+  MONTHLY
+}
+
+enum ProductCondition {
+  NEW
+  REFURBISHED
+  FIELD_TESTED
+}
+
+enum InventoryTxType {
+  RESTOCK
+  RESERVE
+  RELEASE
+  SELL
+  RENT_OUT
+  RENT_RETURN
+  DAMAGE
+  ADJUSTMENT
+}
+
+enum BookingType {
+  BUY
+  RENT
+}
+
+enum BookingStatus {
+  PENDING_ADMIN_VERIFICATION
+  APPROVED_PAYMENT_PENDING
+  REJECTED
+  PAYMENT_SUBMITTED
+  PAYMENT_UNDER_VERIFICATION
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  RENTAL_ACTIVE
+  RETURNED
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  NOT_INITIATED
+  AWAITING_PAYMENT
+  PAYMENT_SUBMITTED
+  UNDER_VERIFICATION
+  PAYMENT_VERIFIED
+  PAYMENT_REJECTED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  MANUAL_TRANSFER
+  BANK_NEFT_RTGS
+  UPI
+  CARD_GATEWAY
+  GATEWAY_PENDING
+}
+
+enum RentalLifecycleStatus {
+  PENDING
+  SCHEDULED_INSTALLATION
+  INSTALLATION_COMPLETED
+  RENTAL_ACTIVE
+  DISMANTLING_SCHEDULED
+  RETURNED
+  INSPECTION_COMPLETED
+  CLOSED
+}
+
+enum ShipmentStatus {
+  ORDER_PROCESSING
+  PACKING
+  READY_FOR_DISPATCH
+  SHIPPED
+  OUT_FOR_DELIVERY
+  DELIVERED
+  SCHEDULED_INSTALLATION
+  INSTALLATION_COMPLETED
+  RENTAL_ACTIVE
+  DISMANTLING_SCHEDULED
+  RETURNED
+  INSPECTION_COMPLETED
+  BOOKING_CLOSED
+}
+
+enum NotificationAudience {
+  CUSTOMER
+  ADMIN
+}
+
+enum NotificationChannel {
+  IN_APP
+  EMAIL
+  WHATSAPP
+}
+
+enum NotificationDeliveryStatus {
+  DELIVERED
+  QUEUED
+  PROVIDER_NOT_CONFIGURED
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  name        RoleName @unique
+  description String?
+  users       User[]
+  createdAt   DateTime @default(now())
+
+  @@map("roles")
+}
+
+model User {
+  id                  String                 @id @default(cuid())
+  email               String                 @unique
+  passwordHash        String
+  fullName            String
+  phone               String?
+  companyName         String?
+  roleId              String
+  role                Role                   @relation(fields: [roleId], references: [id])
+  isActive            Boolean                @default(true)
+  addresses           Address[]
+  bookings            BookingRequest[]       @relation("CustomerBookings")
+  approvedBookings    BookingRequest[]       @relation("ApprovedBookings")
+  issuedQuotations    Quotation[]            @relation("IssuedQuotations")
+  verifiedPayments    Payment[]              @relation("VerifiedPayments")
+  updatedShipments    Shipment[]             @relation("UpdatedShipments")
+  inventoryActions    InventoryTransaction[] @relation("InventoryActor")
+  statusChanges       BookingStatusHistory[] @relation("StatusChangedBy")
+  notifications       Notification[]
+  auditLogs           AuditLog[]
+  createdAt           DateTime               @default(now())
+  updatedAt           DateTime               @updatedAt
+
+  @@index([roleId])
+  @@map("users")
+}
+
+model Address {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label      String   @default("Primary")
+  line1      String
+  line2      String?
+  city       String
+  state      String
+  postalCode String
+  country    String   @default("Country Placeholder")
+  isDefault  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([userId])
+  @@map("addresses")
+}
+
+model ProductCategory {
+  id          String    @id @default(cuid())
+  name        String    @unique
+  slug        String    @unique
+  description String?
+  imageUrl    String?
+  isActive    Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  products    Product[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@map("product_categories")
+}
+
+model Product {
+  id               String           @id @default(cuid())
+  sku              String           @unique
+  name             String           @default("<PRODUCT_NAME>")
+  slug             String           @unique
+  shortDescription String           @default("<PRODUCT_DESCRIPTION>")
+  description      String           @default("<PRODUCT_DESCRIPTION>")
+  technicalSpecs   Json?
+  rentalConditions String?
+  termsConditions  String?
+  categoryId       String
+  category         ProductCategory  @relation(fields: [categoryId], references: [id])
+  buyPrice         Decimal?         @db.Decimal(12, 2)
+  rentPrice        Decimal?         @db.Decimal(12, 2)
+  rentalBasis      RentalBasis      @default(DAILY)
+  minRentalQty     Int              @default(1)
+  maxRentalQty     Int              @default(10)
+  securityDeposit  Decimal?         @db.Decimal(12, 2)
+  prepBufferDays   Int              @default(1)
+  condition        ProductCondition @default(NEW)
+  buyEnabled       Boolean          @default(true)
+  rentEnabled      Boolean          @default(true)
+  isFeatured       Boolean          @default(false)
+  isActive         Boolean          @default(true)
+  images           ProductImage[]
+  features         ProductFeature[]
+  inventory        Inventory?
+  bookingItems     BookingItem[]
+  cartItems        CartItemRecord[]
+  createdAt        DateTime         @default(now())
+  updatedAt        DateTime         @updatedAt
+
+  @@index([categoryId])
+  @@index([isActive, isFeatured])
+  @@index([buyEnabled, rentEnabled])
+  @@map("products")
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  altText   String  @default("<PRODUCT_NAME>")
+  isPrimary Boolean @default(false)
+  sortOrder Int     @default(0)
+
+  @@index([productId])
+  @@map("product_images")
+}
+
+model ProductFeature {
+  id          String  @id @default(cuid())
+  productId   String
+  product     Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  iconName    String  @default("CheckCircle2")
+  title       String  @default("<FEATURES>")
+  description String?
+  sortOrder   Int     @default(0)
+
+  @@index([productId])
+  @@map("product_features")
+}
+
+model Inventory {
+  id                String                 @id @default(cuid())
+  productId         String                 @unique
+  product           Product                @relation(fields: [productId], references: [id], onDelete: Cascade)
+  totalQuantity     Int                    @default(0)
+  availableQuantity Int                    @default(0)
+  reservedQuantity  Int                    @default(0)
+  rentedQuantity    Int                    @default(0)
+  soldQuantity      Int                    @default(0)
+  damagedQuantity   Int                    @default(0)
+  reorderThreshold  Int                    @default(3)
+  transactions      InventoryTransaction[]
+  updatedAt         DateTime               @updatedAt
+
+  @@map("inventory")
+}
+
+model InventoryTransaction {
+  id                String          @id @default(cuid())
+  inventoryId       String
+  inventory         Inventory       @relation(fields: [inventoryId], references: [id], onDelete: Cascade)
+  bookingRequestId  String?
+  bookingRequest    BookingRequest? @relation(fields: [bookingRequestId], references: [id], onDelete: SetNull)
+  type              InventoryTxType
+  quantityDelta     Int
+  previousAvailable Int
+  newAvailable      Int
+  notes             String?
+  performedById     String?
+  performedBy       User?           @relation("InventoryActor", fields: [performedById], references: [id], onDelete: SetNull)
+  createdAt         DateTime        @default(now())
+
+  @@index([inventoryId, createdAt])
+  @@index([bookingRequestId])
+  @@map("inventory_transactions")
+}
+
+model BookingRequest {
+  id                    String                 @id @default(cuid())
+  requestCode           String                 @unique
+  userId                String
+  user                  User                   @relation("CustomerBookings", fields: [userId], references: [id])
+  bookingType           BookingType
+  status                BookingStatus          @default(PENDING_ADMIN_VERIFICATION)
+  paymentStatus         PaymentStatus          @default(NOT_INITIATED)
+  customerName          String
+  customerEmail         String
+  customerPhone         String
+  deliveryAddress       String
+  city                  String
+  state                 String
+  postalCode            String
+  eventLocation         String?
+  notes                 String?
+  rejectionReason       String?
+  idempotencyKey        String?                @unique
+  approvedAt            DateTime?
+  approvedById          String?
+  approvedBy            User?                  @relation("ApprovedBookings", fields: [approvedById], references: [id], onDelete: SetNull)
+  confirmedAt           DateTime?
+  items                 BookingItem[]
+  rentalDetail          RentalDetail?
+  quotation             Quotation?
+  payments              Payment[]
+  shipment              Shipment?
+  notifications         Notification[]
+  statusHistory         BookingStatusHistory[]
+  inventoryTransactions InventoryTransaction[]
+  createdAt             DateTime               @default(now())
+  updatedAt             DateTime               @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([status, bookingType])
+  @@index([paymentStatus])
+  @@map("booking_requests")
+}
+
+model BookingItem {
+  id               String         @id @default(cuid())
+  bookingRequestId String
+  bookingRequest   BookingRequest @relation(fields: [bookingRequestId], references: [id], onDelete: Cascade)
+  productId        String
+  product          Product        @relation(fields: [productId], references: [id])
+  quantity         Int
+  unitPrice        Decimal?       @db.Decimal(12, 2)
+  securityDeposit  Decimal?       @db.Decimal(12, 2)
+  lineTotal        Decimal?       @db.Decimal(12, 2)
+
+  @@index([bookingRequestId])
+  @@index([productId])
+  @@map("booking_items")
+}
+
+model RentalDetail {
+  id               String                @id @default(cuid())
+  bookingRequestId String                @unique
+  bookingRequest   BookingRequest        @relation(fields: [bookingRequestId], references: [id], onDelete: Cascade)
+  startDate        DateTime
+  endDate          DateTime
+  durationDays     Int
+  bufferDays       Int                   @default(1)
+  eventLocation    String?
+  rentalStatus     RentalLifecycleStatus @default(PENDING)
+  returnDate       DateTime?
+  inspectionNotes  String?
+  updatedAt        DateTime              @updatedAt
+
+  @@index([startDate, endDate])
+  @@map("rental_details")
+}
+
+model Quotation {
+  id                  String         @id @default(cuid())
+  bookingRequestId    String         @unique
+  bookingRequest      BookingRequest @relation(fields: [bookingRequestId], references: [id], onDelete: Cascade)
+  subtotal            Decimal        @db.Decimal(12, 2)
+  taxAmount           Decimal        @default(0) @db.Decimal(12, 2)
+  deliveryCharge      Decimal        @default(0) @db.Decimal(12, 2)
+  securityDeposit     Decimal        @default(0) @db.Decimal(12, 2)
+  discountAmount      Decimal        @default(0) @db.Decimal(12, 2)
+  totalPayable        Decimal        @db.Decimal(12, 2)
+  paymentInstructions String
+  paymentDeadline     DateTime
+  notes               String?
+  issuedById          String?
+  issuedBy            User?          @relation("IssuedQuotations", fields: [issuedById], references: [id], onDelete: SetNull)
+  issuedAt            DateTime       @default(now())
+  updatedAt           DateTime       @updatedAt
+
+  @@map("quotations")
+}
+
+model Payment {
+  id                   String         @id @default(cuid())
+  bookingRequestId     String
+  bookingRequest       BookingRequest @relation(fields: [bookingRequestId], references: [id], onDelete: Cascade)
+  amount               Decimal        @db.Decimal(12, 2)
+  method               PaymentMethod  @default(MANUAL_TRANSFER)
+  status               PaymentStatus  @default(AWAITING_PAYMENT)
+  transactionReference String?
+  gatewayOrderId       String?
+  gatewayPaymentId     String?
+  remarks              String?
+  verifiedById         String?
+  verifiedBy           User?          @relation("VerifiedPayments", fields: [verifiedById], references: [id], onDelete: SetNull)
+  verifiedAt           DateTime?
+  proofs               PaymentProof[]
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+
+  @@index([bookingRequestId])
+  @@index([status])
+  @@map("payments")
+}
+
+model PaymentProof {
+  id         String   @id @default(cuid())
+  paymentId  String
+  payment    Payment  @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  fileUrl    String
+  fileName   String
+  mimeType   String
+  uploadedAt DateTime @default(now())
+
+  @@index([paymentId])
+  @@map("payment_proofs")
+}
+
+model Shipment {
+  id                   String         @id @default(cuid())
+  bookingRequestId     String         @unique
+  bookingRequest       BookingRequest @relation(fields: [bookingRequestId], references: [id], onDelete: Cascade)
+  status               ShipmentStatus @default(ORDER_PROCESSING)
+  shippingPartner      String?
+  trackingNumber       String?
+  dispatchDate         DateTime?
+  expectedDeliveryDate DateTime?
+  deliveredDate        DateTime?
+  remarks              String?
+  updatedById          String?
+  updatedBy            User?          @relation("UpdatedShipments", fields: [updatedById], references: [id], onDelete: SetNull)
+  updatedAt            DateTime       @updatedAt
+
+  @@map("shipments")
+}
+
+model Notification {
+  id               String                     @id @default(cuid())
+  userId           String
+  user             User                       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bookingRequestId String?
+  bookingRequest   BookingRequest?            @relation(fields: [bookingRequestId], references: [id], onDelete: SetNull)
+  audience         NotificationAudience
+  type             String
+  title            String
+  message          String
+  channel          NotificationChannel        @default(IN_APP)
+  deliveryStatus   NotificationDeliveryStatus @default(DELIVERED)
+  isRead           Boolean                    @default(false)
+  readAt           DateTime?
+  createdAt        DateTime                   @default(now())
+
+  @@index([userId, isRead, createdAt])
+  @@index([bookingRequestId])
+  @@map("notifications")
+}
+
+model BookingStatusHistory {
+  id               String         @id @default(cuid())
+  bookingRequestId String
+  bookingRequest   BookingRequest @relation(fields: [bookingRequestId], references: [id], onDelete: Cascade)
+  fromStatus       BookingStatus?
+  toStatus         BookingStatus
+  changedById      String?
+  changedBy        User?          @relation("StatusChangedBy", fields: [changedById], references: [id], onDelete: SetNull)
+  note             String?
+  createdAt        DateTime       @default(now())
+
+  @@index([bookingRequestId, createdAt])
+  @@map("booking_status_history")
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action     String
+  entityType String
+  entityId   String
+  metadata   Json?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([actorId, createdAt])
+  @@map("audit_logs")
+}
+
+model SiteSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+model CartItemRecord {
+  id            String      @id @default(cuid())
+  cartToken     String
+  userId        String?
+  itemKey       String
+  mode          BookingType
+  productId     String
+  product       Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity      Int         @default(1)
+  startDate     String?
+  endDate       String?
+  eventLocation String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@unique([cartToken, itemKey])
+  @@index([cartToken])
+  @@index([userId])
+  @@map("cart_items")
+}

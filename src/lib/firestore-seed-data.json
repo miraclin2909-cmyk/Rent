@@ -1,0 +1,888 @@
+{
+  "roles": [
+    {
+      "id": "cmy13kfiz0000j6xgtvlwuiyq",
+      "name": "CUSTOMER",
+      "description": "Standard customer portal access",
+      "createdAt": "2026-12-24T05:04:27.803Z"
+    },
+    {
+      "id": "cmy13kfj90001j6xg71d324xn",
+      "name": "ADMIN",
+      "description": "Administrator access for catalog, bookings, payments, shipments",
+      "createdAt": "2026-12-24T05:04:27.814Z"
+    },
+    {
+      "id": "cmy13kfjd0002j6xgb9rrh8r3",
+      "name": "SUPER_ADMIN",
+      "description": "Full system administration and configuration",
+      "createdAt": "2026-12-24T05:04:27.818Z"
+    },
+    {
+      "id": "cmy13kfji0003j6xgwmyonvkp",
+      "name": "WAREHOUSE",
+      "description": "Future module role: warehouse inventory & dispatch operations",
+      "createdAt": "2026-12-24T05:04:27.822Z"
+    },
+    {
+      "id": "cmy13kfjm0004j6xg44avsx1j",
+      "name": "ACCOUNTS",
+      "description": "Future module role: invoicing, receivables, payment reconciliation",
+      "createdAt": "2026-12-24T05:04:27.826Z"
+    },
+    {
+      "id": "cmy13kfjp0005j6xgzjw8y801",
+      "name": "TECH_OPS",
+      "description": "Future module role: installation, dismantling, and inspection",
+      "createdAt": "2026-12-24T05:04:27.830Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "cmy13kg840007j6xgx1kkyaan",
+      "email": "dev-admin@example.invalid",
+      "passwordHash": "$2b$12$G4Wt.2ViNfJIiFXlUOdE6.yI0hLHa9rhwBkZoPZSZ50sptSeU842y",
+      "fullName": "Synthetic Dev Admin",
+      "phone": "+91 00000 00000",
+      "companyName": "Example Dev Admin Org",
+      "roleId": "cmy13kfjd0002j6xgb9rrh8r3",
+      "isActive": true,
+      "createdAt": "2026-12-24T05:04:28.708Z",
+      "updatedAt": "2026-12-24T05:04:28.708Z"
+    },
+    {
+      "id": "cmy13kg8j0009j6xg79kc8x7x",
+      "email": "dev-customer-1@example.invalid",
+      "passwordHash": "$2b$12$mNzWiiy3fw9ZzZuvolzZ8.kxhc5m64bo70z4jFYaxxaly7gqXdhYu",
+      "fullName": "Synthetic Dev Customer 1",
+      "phone": "+91 00000 00001",
+      "companyName": "Example Dev Org 1",
+      "roleId": "cmy13kfiz0000j6xgtvlwuiyq",
+      "isActive": true,
+      "createdAt": "2026-12-24T05:04:28.722Z",
+      "updatedAt": "2026-12-24T05:04:28.722Z"
+    },
+    {
+      "id": "cmy13kg8q000bj6xgms2co6c3",
+      "email": "dev-customer-2@example.invalid",
+      "passwordHash": "$2b$12$rHqk4YU1MpxTPCJD5sqs7OPVUftLjFILKxHCSds7do.UUSnn7rc1u",
+      "fullName": "Synthetic Dev Customer 2",
+      "phone": "+91 00000 00002",
+      "companyName": "Example Dev Org 2",
+      "roleId": "cmy13kfiz0000j6xgtvlwuiyq",
+      "isActive": true,
+      "createdAt": "2026-12-24T05:04:28.730Z",
+      "updatedAt": "2026-12-24T05:04:28.730Z"
+    },
+    {
+      "id": "cmy1l9zdl0006j6e12qkw2uej",
+      "email": "dev-customer-3@example.invalid",
+      "passwordHash": "$2b$12$CWtXR2LCIIVb6MrlQKRk3u2xMXbrG6oN0jrPS.m4i.IY7ZFBsYHPi",
+      "fullName": "Synthetic Dev Customer 3",
+      "phone": "+91 00000 00003",
+      "companyName": "Example Dev Org 3",
+      "roleId": "cmy13kfiz0000j6xgtvlwuiyq",
+      "isActive": true,
+      "createdAt": "2026-12-24T13:20:13.402Z",
+      "updatedAt": "2026-12-24T13:20:13.402Z"
+    }
+  ],
+  "addresses": [
+    {
+      "id": "cmy13kg93000cj6xg9gztp0ig",
+      "userId": "cmy13kg8j0009j6xg79kc8x7x",
+      "label": "Primary Facility",
+      "line1": "100 Example Dev Street",
+      "line2": null,
+      "city": "Dev City",
+      "state": "Dev State",
+      "postalCode": "000001",
+      "country": "Dev Country",
+      "isDefault": true,
+      "createdAt": "2026-12-24T05:04:28.743Z",
+      "updatedAt": "2026-12-24T05:04:28.743Z"
+    },
+    {
+      "id": "cmy13kg93000dj6xg0qwn5oep",
+      "userId": "cmy13kg8q000bj6xgms2co6c3",
+      "label": "Site Office",
+      "line1": "101 Example Dev Street",
+      "line2": null,
+      "city": "Dev City",
+      "state": "Dev State",
+      "postalCode": "000002",
+      "country": "Dev Country",
+      "isDefault": true,
+      "createdAt": "2026-12-24T05:04:28.743Z",
+      "updatedAt": "2026-12-24T05:04:28.743Z"
+    }
+  ],
+  "product_categories": [
+    {
+      "id": "cmy13kg9v000ej6xg8wtiqnlh",
+      "name": "<CATEGORY_NAME> — A",
+      "slug": "category-a",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "imageUrl": "/images/product-1.jpg",
+      "isActive": true,
+      "sortOrder": 1,
+      "createdAt": "2026-12-24T05:04:28.772Z",
+      "updatedAt": "2026-12-24T05:04:28.772Z"
+    },
+    {
+      "id": "cmy13kgab000fj6xgtshfpma4",
+      "name": "<CATEGORY_NAME> — B",
+      "slug": "category-b",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "imageUrl": "/images/product-2.jpg",
+      "isActive": true,
+      "sortOrder": 2,
+      "createdAt": "2026-12-24T05:04:28.787Z",
+      "updatedAt": "2026-12-24T05:04:28.787Z"
+    },
+    {
+      "id": "cmy13kgag000gj6xg9esujjgz",
+      "name": "<CATEGORY_NAME> — C",
+      "slug": "category-c",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "imageUrl": "/images/product-3.jpg",
+      "isActive": true,
+      "sortOrder": 3,
+      "createdAt": "2026-12-24T05:04:28.792Z",
+      "updatedAt": "2026-12-24T05:04:28.792Z"
+    },
+    {
+      "id": "cmy13kgal000hj6xg76dyhy67",
+      "name": "<CATEGORY_NAME> — D",
+      "slug": "category-d",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "imageUrl": "/images/product-4.jpg",
+      "isActive": true,
+      "sortOrder": 4,
+      "createdAt": "2026-12-24T05:04:28.797Z",
+      "updatedAt": "2026-12-24T05:04:28.797Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "cmy13kgbm000vj6xgtlf6jp0u",
+      "sku": "PRD-002",
+      "name": "<PRODUCT_NAME>",
+      "slug": "product-placeholder-002",
+      "shortDescription": "<PRODUCT_DESCRIPTION>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "technicalSpecs": [
+        {
+          "label": "Specification 01",
+          "value": "<FEATURES>"
+        },
+        {
+          "label": "Specification 02",
+          "value": "<FEATURES>"
+        },
+        {
+          "label": "Specification 03",
+          "value": "<FEATURES>"
+        },
+        {
+          "label": "Specification 04",
+          "value": "<FEATURES>"
+        }
+      ],
+      "rentalConditions": "Rental scheduling, preparation buffer, installation requirements, and return inspection conditions are configured by the administrator.",
+      "termsConditions": "1)  Offer for Rental Charges for Video Wall for School Function as per the dates requested.Price quoted  for products as per your requirements Rental Charges for Active Video Wall, Including Installation, removal and Frieght. Booking depends on availability\n2) Changes in the Design or Specification and Additional Material / Work will be charged extra at actuals\n3) Power Requirements, Scaffolding and other Civil works at client scope\n4) Taxes : Included as above or as applicable on the date of PO\n5) Payment Terms : 100% advance along with PO\n6) Delivery Time : On the function Days\n7) Safety : we request safe  return of installed products.\n8) Packing & Forwarding Charges : Inclusive\n9) Validity : 3 Days",
+      "categoryId": "cmy13kgab000fj6xgtshfpma4",
+      "buyPrice": 68000,
+      "rentPrice": 2500,
+      "rentalBasis": "DAILY",
+      "minRentalQty": 1,
+      "maxRentalQty": 6,
+      "securityDeposit": 15000,
+      "prepBufferDays": 1,
+      "condition": "NEW",
+      "buyEnabled": true,
+      "rentEnabled": true,
+      "isFeatured": true,
+      "isActive": true,
+      "createdAt": "2026-12-24T05:04:28.835Z",
+      "updatedAt": "2026-12-24T05:04:28.835Z"
+    },
+    {
+      "id": "cmy13kgc30017j6xg75k4ui5f",
+      "sku": "PRD-003",
+      "name": "<PRODUCT_NAME>",
+      "slug": "product-placeholder-003",
+      "shortDescription": "<PRODUCT_DESCRIPTION>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "technicalSpecs": [
+        {
+          "label": "Specification 01",
+          "value": "<FEATURES>"
+        },
+        {
+          "label": "Specification 02",
+          "value": "<FEATURES>"
+        },
+        {
+          "label": "Specification 03",
+          "value": "<FEATURES>"
+        },
+        {
+          "label": "Specification 04",
+          "value": "<FEATURES>"
+        }
+      ],
+      "rentalConditions": "Rental scheduling, preparation buffer, installation requirements, and return inspection conditions are configured by the administrator.",
+      "termsConditions": "1)  Offer for Rental Charges for Video Wall for School Function as per the dates requested.Price quoted  for products as per your requirements Rental Charges for Active Video Wall, Including Installation, removal and Frieght. Booking depends on availability\n2) Changes in the Design or Specification and Additional Material / Work will be charged extra at actuals\n3) Power Requirements, Scaffolding and other Civil works at client scope\n4) Taxes : Included as above or as applicable on the date of PO\n5) Payment Terms : 100% advance along with PO\n6) Delivery Time : On the function Days\n7) Safety : we request safe  return of installed products.\n8) Packing & Forwarding Charges : Inclusive\n9) Validity : 3 Days",
+      "categoryId": "cmy13kgag000gj6xg9esujjgz",
+      "buyPrice": null,
+      "rentPrice": 1450,
+      "rentalBasis": "DAILY",
+      "minRentalQty": 1,
+      "maxRentalQty": 5,
+      "securityDeposit": 8000,
+      "prepBufferDays": 2,
+      "condition": "FIELD_TESTED",
+      "buyEnabled": false,
+      "rentEnabled": true,
+      "isFeatured": true,
+      "isActive": true,
+      "createdAt": "2026-12-24T05:04:28.852Z",
+      "updatedAt": "2026-12-24T05:04:28.852Z"
+    },
+    {
+      "id": "cmy13kgcm001jj6xgqi1ob2gt",
+      "sku": "PRD-004",
+      "name": "<PRODUCT_NAME>",
+      "slug": "product-placeholder-004",
+      "shortDescription": "<PRODUCT_DESCRIPTION>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "technicalSpecs": [
+        {
+          "label": "Specification 01",
+          "value": "<FEATURES>"
+        },
+        {
+          "label": "Specification 02",
+          "value": "<FEATURES>"
+        },
+        {
+          "label": "Specification 03",
+          "value": "<FEATURES>"
+        },
+        {
+          "label": "Specification 04",
+          "value": "<FEATURES>"
+        }
+      ],
+      "rentalConditions": "Rental scheduling, preparation buffer, installation requirements, and return inspection conditions are configured by the administrator.",
+      "termsConditions": "1)  Offer for Rental Charges for Video Wall for School Function as per the dates requested.Price quoted  for products as per your requirements Rental Charges for Active Video Wall, Including Installation, removal and Frieght. Booking depends on availability\n2) Changes in the Design or Specification and Additional Material / Work will be charged extra at actuals\n3) Power Requirements, Scaffolding and other Civil works at client scope\n4) Taxes : Included as above or as applicable on the date of PO\n5) Payment Terms : 100% advance along with PO\n6) Delivery Time : On the function Days\n7) Safety : we request safe  return of installed products.\n8) Packing & Forwarding Charges : Inclusive\n9) Validity : 3 Days",
+      "categoryId": "cmy13kgal000hj6xg76dyhy67",
+      "buyPrice": 92000,
+      "rentPrice": null,
+      "rentalBasis": "DAILY",
+      "minRentalQty": 1,
+      "maxRentalQty": 4,
+      "securityDeposit": null,
+      "prepBufferDays": 0,
+      "condition": "NEW",
+      "buyEnabled": true,
+      "rentEnabled": false,
+      "isFeatured": true,
+      "isActive": true,
+      "createdAt": "2026-12-24T05:04:28.870Z",
+      "updatedAt": "2026-12-24T05:04:28.870Z"
+    },
+    {
+      "id": "cmy13kgd1001vj6xgzykog5hm",
+      "sku": "PRD-005",
+      "name": "<PRODUCT_NAME>",
+      "slug": "product-placeholder-005",
+      "shortDescription": "<PRODUCT_DESCRIPTION>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "technicalSpecs": [
+        {
+          "label": "Specification 01",
+          "value": "<FEATURES>"
+        },
+        {
+          "label": "Specification 02",
+          "value": "<FEATURES>"
+        },
+        {
+          "label": "Specification 03",
+          "value": "<FEATURES>"
+        },
+        {
+          "label": "Specification 04",
+          "value": "<FEATURES>"
+        }
+      ],
+      "rentalConditions": "Rental scheduling, preparation buffer, installation requirements, and return inspection conditions are configured by the administrator.",
+      "termsConditions": "1)  Offer for Rental Charges for Video Wall for School Function as per the dates requested.Price quoted  for products as per your requirements Rental Charges for Active Video Wall, Including Installation, removal and Frieght. Booking depends on availability\n2) Changes in the Design or Specification and Additional Material / Work will be charged extra at actuals\n3) Power Requirements, Scaffolding and other Civil works at client scope\n4) Taxes : Included as above or as applicable on the date of PO\n5) Payment Terms : 100% advance along with PO\n6) Delivery Time : On the function Days\n7) Safety : we request safe  return of installed products.\n8) Packing & Forwarding Charges : Inclusive\n9) Validity : 3 Days",
+      "categoryId": "cmy13kg9v000ej6xg8wtiqnlh",
+      "buyPrice": 54000,
+      "rentPrice": 9500,
+      "rentalBasis": "WEEKLY",
+      "minRentalQty": 1,
+      "maxRentalQty": 8,
+      "securityDeposit": 12000,
+      "prepBufferDays": 1,
+      "condition": "NEW",
+      "buyEnabled": true,
+      "rentEnabled": true,
+      "isFeatured": false,
+      "isActive": true,
+      "createdAt": "2026-12-24T05:04:28.885Z",
+      "updatedAt": "2026-12-24T05:04:28.885Z"
+    },
+    {
+      "id": "cmy13kgdh0027j6xgbja8x604",
+      "sku": "PRD-006",
+      "name": "<PRODUCT_NAME>",
+      "slug": "product-placeholder-006",
+      "shortDescription": "<PRODUCT_DESCRIPTION>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "technicalSpecs": [
+        {
+          "label": "Specification 01",
+          "value": "<FEATURES>"
+        },
+        {
+          "label": "Specification 02",
+          "value": "<FEATURES>"
+        },
+        {
+          "label": "Specification 03",
+          "value": "<FEATURES>"
+        },
+        {
+          "label": "Specification 04",
+          "value": "<FEATURES>"
+        }
+      ],
+      "rentalConditions": "Rental scheduling, preparation buffer, installation requirements, and return inspection conditions are configured by the administrator.",
+      "termsConditions": "1)  Offer for Rental Charges for Video Wall for School Function as per the dates requested.Price quoted  for products as per your requirements Rental Charges for Active Video Wall, Including Installation, removal and Frieght. Booking depends on availability\n2) Changes in the Design or Specification and Additional Material / Work will be charged extra at actuals\n3) Power Requirements, Scaffolding and other Civil works at client scope\n4) Taxes : Included as above or as applicable on the date of PO\n5) Payment Terms : 100% advance along with PO\n6) Delivery Time : On the function Days\n7) Safety : we request safe  return of installed products.\n8) Packing & Forwarding Charges : Inclusive\n9) Validity : 3 Days",
+      "categoryId": "cmy13kgab000fj6xgtshfpma4",
+      "buyPrice": 38000,
+      "rentPrice": 28000,
+      "rentalBasis": "MONTHLY",
+      "minRentalQty": 1,
+      "maxRentalQty": 4,
+      "securityDeposit": 10000,
+      "prepBufferDays": 1,
+      "condition": "REFURBISHED",
+      "buyEnabled": true,
+      "rentEnabled": true,
+      "isFeatured": false,
+      "isActive": true,
+      "createdAt": "2026-12-24T05:04:28.901Z",
+      "updatedAt": "2026-12-24T05:04:28.901Z"
+    },
+    {
+      "id": "cmy13kgaw000jj6xgwtciy6gj",
+      "sku": "PRD-001",
+      "name": "<PRODUCT_NAME>",
+      "slug": "product-placeholder-001",
+      "shortDescription": "<PRODUCT_DESCRIPTION>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "technicalSpecs": [
+        {
+          "label": "Specification 01",
+          "value": "<FEATURES>"
+        },
+        {
+          "label": "Specification 02",
+          "value": "<FEATURES>"
+        },
+        {
+          "label": "Specification 03",
+          "value": "<FEATURES>"
+        },
+        {
+          "label": "Specification 04",
+          "value": "<FEATURES>"
+        }
+      ],
+      "rentalConditions": "Rental scheduling, preparation buffer, installation requirements, and return inspection conditions are configured by the administrator.",
+      "termsConditions": "1)  Offer for Rental Charges for Video Wall for School Function as per the dates requested.Price quoted  for products as per your requirements Rental Charges for Active Video Wall, Including Installation, removal and Frieght. Booking depends on availability\n2) Changes in the Design or Specification and Additional Material / Work will be charged extra at actuals\n3) Power Requirements, Scaffolding and other Civil works at client scope\n4) Taxes : Included as above or as applicable on the date of PO\n5) Payment Terms : 100% advance along with PO\n6) Delivery Time : On the function Days\n7) Safety : we request safe  return of installed products.\n8) Packing & Forwarding Charges : Inclusive\n9) Validity : 3 Days",
+      "categoryId": "cmy13kg9v000ej6xg8wtiqnlh",
+      "buyPrice": 45000,
+      "rentPrice": 1800,
+      "rentalBasis": "DAILY",
+      "minRentalQty": 1,
+      "maxRentalQty": 10,
+      "securityDeposit": 10000,
+      "prepBufferDays": 1,
+      "condition": "NEW",
+      "buyEnabled": true,
+      "rentEnabled": true,
+      "isFeatured": true,
+      "isActive": true,
+      "createdAt": "2026-12-24T05:04:28.808Z",
+      "updatedAt": "2026-12-24T08:39:41.074Z"
+    }
+  ],
+  "product_images": [
+    {
+      "id": "cmy13kgaw000kj6xg5xsw8fcd",
+      "productId": "cmy13kgaw000jj6xgwtciy6gj",
+      "url": "/images/product-1.jpg",
+      "altText": "<PRODUCT_NAME>",
+      "isPrimary": true,
+      "sortOrder": 0
+    },
+    {
+      "id": "cmy13kgaw000lj6xgimj8d6mg",
+      "productId": "cmy13kgaw000jj6xgwtciy6gj",
+      "url": "/images/product-detail.jpg",
+      "altText": "<PRODUCT_NAME>",
+      "isPrimary": false,
+      "sortOrder": 1
+    },
+    {
+      "id": "cmy13kgbm000wj6xgasac1bt9",
+      "productId": "cmy13kgbm000vj6xgtlf6jp0u",
+      "url": "/images/product-2.jpg",
+      "altText": "<PRODUCT_NAME>",
+      "isPrimary": true,
+      "sortOrder": 0
+    },
+    {
+      "id": "cmy13kgbm000xj6xgiw30fu8h",
+      "productId": "cmy13kgbm000vj6xgtlf6jp0u",
+      "url": "/images/product-detail.jpg",
+      "altText": "<PRODUCT_NAME>",
+      "isPrimary": false,
+      "sortOrder": 1
+    },
+    {
+      "id": "cmy13kgc30018j6xgxqgbeugn",
+      "productId": "cmy13kgc30017j6xg75k4ui5f",
+      "url": "/images/product-3.jpg",
+      "altText": "<PRODUCT_NAME>",
+      "isPrimary": true,
+      "sortOrder": 0
+    },
+    {
+      "id": "cmy13kgc30019j6xgmvl75slo",
+      "productId": "cmy13kgc30017j6xg75k4ui5f",
+      "url": "/images/product-detail.jpg",
+      "altText": "<PRODUCT_NAME>",
+      "isPrimary": false,
+      "sortOrder": 1
+    },
+    {
+      "id": "cmy13kgcm001kj6xgjbglsrll",
+      "productId": "cmy13kgcm001jj6xgqi1ob2gt",
+      "url": "/images/product-4.jpg",
+      "altText": "<PRODUCT_NAME>",
+      "isPrimary": true,
+      "sortOrder": 0
+    },
+    {
+      "id": "cmy13kgcm001lj6xg61tmlua4",
+      "productId": "cmy13kgcm001jj6xgqi1ob2gt",
+      "url": "/images/product-detail.jpg",
+      "altText": "<PRODUCT_NAME>",
+      "isPrimary": false,
+      "sortOrder": 1
+    },
+    {
+      "id": "cmy13kgd1001wj6xgt11bx0gy",
+      "productId": "cmy13kgd1001vj6xgzykog5hm",
+      "url": "/images/product-5.jpg",
+      "altText": "<PRODUCT_NAME>",
+      "isPrimary": true,
+      "sortOrder": 0
+    },
+    {
+      "id": "cmy13kgd1001xj6xgptgah15y",
+      "productId": "cmy13kgd1001vj6xgzykog5hm",
+      "url": "/images/product-detail.jpg",
+      "altText": "<PRODUCT_NAME>",
+      "isPrimary": false,
+      "sortOrder": 1
+    },
+    {
+      "id": "cmy13kgdh0028j6xgeercipmy",
+      "productId": "cmy13kgdh0027j6xgbja8x604",
+      "url": "/images/product-1.jpg",
+      "altText": "<PRODUCT_NAME>",
+      "isPrimary": true,
+      "sortOrder": 0
+    },
+    {
+      "id": "cmy13kgdh0029j6xgz58882x0",
+      "productId": "cmy13kgdh0027j6xgbja8x604",
+      "url": "/images/product-5.jpg",
+      "altText": "<PRODUCT_NAME>",
+      "isPrimary": false,
+      "sortOrder": 1
+    }
+  ],
+  "product_features": [
+    {
+      "id": "cmy13kgaw000mj6xgl6u0pqo3",
+      "productId": "cmy13kgaw000jj6xgwtciy6gj",
+      "iconName": "Cpu",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 1
+    },
+    {
+      "id": "cmy13kgaw000nj6xgy99iatq9",
+      "productId": "cmy13kgaw000jj6xgwtciy6gj",
+      "iconName": "ShieldCheck",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 2
+    },
+    {
+      "id": "cmy13kgaw000oj6xgaxqziup6",
+      "productId": "cmy13kgaw000jj6xgwtciy6gj",
+      "iconName": "Layers",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 3
+    },
+    {
+      "id": "cmy13kgaw000pj6xgz0ciqhjx",
+      "productId": "cmy13kgaw000jj6xgwtciy6gj",
+      "iconName": "Gauge",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 4
+    },
+    {
+      "id": "cmy13kgaw000qj6xgnj3az2n8",
+      "productId": "cmy13kgaw000jj6xgwtciy6gj",
+      "iconName": "Wrench",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 5
+    },
+    {
+      "id": "cmy13kgbm000yj6xgkly4iuqj",
+      "productId": "cmy13kgbm000vj6xgtlf6jp0u",
+      "iconName": "Cpu",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 1
+    },
+    {
+      "id": "cmy13kgbm000zj6xgo4whb0vy",
+      "productId": "cmy13kgbm000vj6xgtlf6jp0u",
+      "iconName": "ShieldCheck",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 2
+    },
+    {
+      "id": "cmy13kgbm0010j6xg80u783cn",
+      "productId": "cmy13kgbm000vj6xgtlf6jp0u",
+      "iconName": "Layers",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 3
+    },
+    {
+      "id": "cmy13kgbm0011j6xgnfevclnz",
+      "productId": "cmy13kgbm000vj6xgtlf6jp0u",
+      "iconName": "Gauge",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 4
+    },
+    {
+      "id": "cmy13kgbn0012j6xgrwuh1mj3",
+      "productId": "cmy13kgbm000vj6xgtlf6jp0u",
+      "iconName": "Wrench",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 5
+    },
+    {
+      "id": "cmy13kgc3001aj6xg4rzilbii",
+      "productId": "cmy13kgc30017j6xg75k4ui5f",
+      "iconName": "Cpu",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 1
+    },
+    {
+      "id": "cmy13kgc3001bj6xgsax3hw3z",
+      "productId": "cmy13kgc30017j6xg75k4ui5f",
+      "iconName": "ShieldCheck",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 2
+    },
+    {
+      "id": "cmy13kgc3001cj6xgzi5zqwi3",
+      "productId": "cmy13kgc30017j6xg75k4ui5f",
+      "iconName": "Layers",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 3
+    },
+    {
+      "id": "cmy13kgc4001dj6xgqezcqocu",
+      "productId": "cmy13kgc30017j6xg75k4ui5f",
+      "iconName": "Gauge",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 4
+    },
+    {
+      "id": "cmy13kgc4001ej6xg0r1sfeqc",
+      "productId": "cmy13kgc30017j6xg75k4ui5f",
+      "iconName": "Wrench",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 5
+    },
+    {
+      "id": "cmy13kgcm001mj6xg0bd1bnso",
+      "productId": "cmy13kgcm001jj6xgqi1ob2gt",
+      "iconName": "Cpu",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 1
+    },
+    {
+      "id": "cmy13kgcm001nj6xgn4oh48v5",
+      "productId": "cmy13kgcm001jj6xgqi1ob2gt",
+      "iconName": "ShieldCheck",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 2
+    },
+    {
+      "id": "cmy13kgcm001oj6xg9hjm94y2",
+      "productId": "cmy13kgcm001jj6xgqi1ob2gt",
+      "iconName": "Layers",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 3
+    },
+    {
+      "id": "cmy13kgcm001pj6xg7e190chj",
+      "productId": "cmy13kgcm001jj6xgqi1ob2gt",
+      "iconName": "Gauge",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 4
+    },
+    {
+      "id": "cmy13kgcm001qj6xg0g2aomth",
+      "productId": "cmy13kgcm001jj6xgqi1ob2gt",
+      "iconName": "Wrench",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 5
+    },
+    {
+      "id": "cmy13kgd1001yj6xghxx7gri0",
+      "productId": "cmy13kgd1001vj6xgzykog5hm",
+      "iconName": "Cpu",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 1
+    },
+    {
+      "id": "cmy13kgd1001zj6xgrjblqn38",
+      "productId": "cmy13kgd1001vj6xgzykog5hm",
+      "iconName": "ShieldCheck",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 2
+    },
+    {
+      "id": "cmy13kgd10020j6xghlmv7z5v",
+      "productId": "cmy13kgd1001vj6xgzykog5hm",
+      "iconName": "Layers",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 3
+    },
+    {
+      "id": "cmy13kgd10021j6xgr53zdyv4",
+      "productId": "cmy13kgd1001vj6xgzykog5hm",
+      "iconName": "Gauge",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 4
+    },
+    {
+      "id": "cmy13kgd10022j6xgxmyjlpie",
+      "productId": "cmy13kgd1001vj6xgzykog5hm",
+      "iconName": "Wrench",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 5
+    },
+    {
+      "id": "cmy13kgdh002aj6xg852f6zbm",
+      "productId": "cmy13kgdh0027j6xgbja8x604",
+      "iconName": "Cpu",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 1
+    },
+    {
+      "id": "cmy13kgdh002bj6xgc818tqjf",
+      "productId": "cmy13kgdh0027j6xgbja8x604",
+      "iconName": "ShieldCheck",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 2
+    },
+    {
+      "id": "cmy13kgdh002cj6xghhjso75f",
+      "productId": "cmy13kgdh0027j6xgbja8x604",
+      "iconName": "Layers",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 3
+    },
+    {
+      "id": "cmy13kgdh002dj6xg7brlzzuy",
+      "productId": "cmy13kgdh0027j6xgbja8x604",
+      "iconName": "Gauge",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 4
+    },
+    {
+      "id": "cmy13kgdh002ej6xg2kn7cr0y",
+      "productId": "cmy13kgdh0027j6xgbja8x604",
+      "iconName": "Wrench",
+      "title": "<FEATURES>",
+      "description": "<PRODUCT_DESCRIPTION>",
+      "sortOrder": 5
+    }
+  ],
+  "inventory": [
+    {
+      "id": "cmy13kgd10023j6xgmhrcv3g7",
+      "productId": "cmy13kgd1001vj6xgzykog5hm",
+      "totalQuantity": 10,
+      "availableQuantity": 10,
+      "reservedQuantity": 0,
+      "rentedQuantity": 0,
+      "soldQuantity": 0,
+      "damagedQuantity": 0,
+      "reorderThreshold": 3,
+      "updatedAt": "2026-12-24T08:20:05.034Z"
+    },
+    {
+      "id": "cmy13kgc4001fj6xg4lfvc3v4",
+      "productId": "cmy13kgc30017j6xg75k4ui5f",
+      "totalQuantity": 11,
+      "availableQuantity": 11,
+      "reservedQuantity": 0,
+      "rentedQuantity": 0,
+      "soldQuantity": 0,
+      "damagedQuantity": 0,
+      "reorderThreshold": 2,
+      "updatedAt": "2026-12-24T13:04:14.943Z"
+    },
+    {
+      "id": "cmy13kgaw000rj6xgd05m51py",
+      "productId": "cmy13kgaw000jj6xgwtciy6gj",
+      "totalQuantity": 12,
+      "availableQuantity": 12,
+      "reservedQuantity": 0,
+      "rentedQuantity": 0,
+      "soldQuantity": 0,
+      "damagedQuantity": 0,
+      "reorderThreshold": 3,
+      "updatedAt": "2026-12-24T13:37:29.217Z"
+    },
+    {
+      "id": "cmy13kgcm001rj6xgw9icjya3",
+      "productId": "cmy13kgcm001jj6xgqi1ob2gt",
+      "totalQuantity": 5,
+      "availableQuantity": 5,
+      "reservedQuantity": 0,
+      "rentedQuantity": 0,
+      "soldQuantity": 0,
+      "damagedQuantity": 0,
+      "reorderThreshold": 3,
+      "updatedAt": "2026-12-24T13:51:14.907Z"
+    },
+    {
+      "id": "cmy13kgbn0013j6xgnvkgkr4w",
+      "productId": "cmy13kgbm000vj6xgtlf6jp0u",
+      "totalQuantity": 8,
+      "availableQuantity": 8,
+      "reservedQuantity": 0,
+      "rentedQuantity": 0,
+      "soldQuantity": 0,
+      "damagedQuantity": 0,
+      "reorderThreshold": 2,
+      "updatedAt": "2026-12-24T14:17:44.678Z"
+    },
+    {
+      "id": "cmy13kgdh002fj6xgfpipofk6",
+      "productId": "cmy13kgdh0027j6xgbja8x604",
+      "totalQuantity": 4,
+      "availableQuantity": 3,
+      "reservedQuantity": 0,
+      "rentedQuantity": 0,
+      "soldQuantity": 0,
+      "damagedQuantity": 1,
+      "reorderThreshold": 2,
+      "updatedAt": "2026-12-24T14:20:31.299Z"
+    }
+  ],
+  "inventory_transactions": [],
+  "booking_requests": [],
+  "booking_items": [],
+  "rental_details": [],
+  "quotations": [],
+  "payments": [],
+  "payment_proofs": [],
+  "shipments": [],
+  "notifications": [],
+  "booking_status_history": [],
+  "audit_logs": [],
+  "site_settings": [
+    {
+      "key": "company",
+      "value": {
+        "email": "<COMPANY_EMAIL>",
+        "phone": "<COMPANY_PHONE>",
+        "address": "<COMPANY_ADDRESS>",
+        "tagline": "Discover. Purchase. Rent.",
+        "currency": "INR",
+        "brandName": "Rent",
+        "socialLinks": {
+          "x": "#",
+          "youtube": "#",
+          "linkedin": "#"
+        }
+      },
+      "updatedAt": "2026-12-24T05:04:28.748Z"
+    },
+    {
+      "key": "payment",
+      "value": {
+        "gatewayEnabled": false,
+        "defaultInstructions": "Transfer the approved total payable amount via your preferred bank transfer / UPI method and submit your transaction reference ID and payment proof for administrator verification. Account Placeholder: <BANK_ACCOUNT_DETAILS>.",
+        "defaultDeadlineHours": 48,
+        "defaultTaxRatePercent": 18
+      },
+      "updatedAt": "2026-12-24T05:04:28.758Z"
+    },
+    {
+      "key": "rental",
+      "value": {
+        "defaultRentalTerms": "1)  Offer for Rental Charges for Video Wall for School Function as per the dates requested.Price quoted  for products as per your requirements Rental Charges for Active Video Wall, Including Installation, removal and Frieght. Booking depends on availability\n2) Changes in the Design or Specification and Additional Material / Work will be charged extra at actuals\n3) Power Requirements, Scaffolding and other Civil works at client scope\n4) Taxes : Included as above or as applicable on the date of PO\n5) Payment Terms : 100% advance along with PO\n6) Delivery Time : On the function Days\n7) Safety : we request safe  return of installed products.\n8) Packing & Forwarding Charges : Inclusive\n9) Validity : 3 Days",
+        "defaultPrepBufferDays": 1
+      },
+      "updatedAt": "2026-12-24T05:04:28.765Z"
+    }
+  ]
+}

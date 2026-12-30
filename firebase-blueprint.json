@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "Role": {
+      "title": "Role",
+      "description": "RBAC role definition",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "name"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Registered customer or administrator account",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "email": { "type": "string", "maxLength": 254 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "roleId": { "type": "string", "maxLength": 64 },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["id", "email", "fullName", "roleId", "isActive"]
+    },
+    "ProductCategory": {
+      "title": "Product Category",
+      "description": "Editable product category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 120 },
+        "slug": { "type": "string", "maxLength": 120 },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["id", "name", "slug", "isActive"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Sales and rental catalogue item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "sku": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 200 },
+        "slug": { "type": "string", "maxLength": 200 },
+        "categoryId": { "type": "string", "maxLength": 64 },
+        "buyEnabled": { "type": "boolean" },
+        "rentEnabled": { "type": "boolean" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["id", "sku", "name", "slug", "categoryId", "isActive"]
+    },
+    "BookingRequest": {
+      "title": "Booking Request",
+      "description": "Customer purchase or rental request",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "requestCode": { "type": "string", "maxLength": 64 },
+        "userId": { "type": "string", "maxLength": 64 },
+        "bookingType": { "type": "string", "maxLength": 16 },
+        "status": { "type": "string", "maxLength": 40 },
+        "paymentStatus": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "requestCode", "userId", "bookingType", "status"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app customer or admin notification",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "userId": { "type": "string", "maxLength": 64 },
+        "title": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "isRead": { "type": "boolean" }
+      },
+      "required": ["id", "userId", "title", "message", "isRead"]
+    }
+  },
+  "firestore": {
+    "/roles/{roleId}": { "schema": "Role", "description": "Server-managed RBAC roles" },
+    "/users/{userId}": { "schema": "User", "description": "Server-managed user records (PII protected)" },
+    "/product_categories/{categoryId}": { "schema": "ProductCategory", "description": "Publicly readable active product categories" },
+    "/products/{productId}": { "schema": "Product", "description": "Publicly readable active product catalogue" },
+    "/product_images/{imageId}": { "schema": "Product", "description": "Product gallery image metadata" },
+    "/product_features/{featureId}": { "schema": "Product", "description": "Product feature entries" },
+    "/inventory/{inventoryId}": { "schema": "Product", "description": "Server-managed stock quantities" },
+    "/inventory_transactions/{txId}": { "schema": "Product", "description": "Server-managed inventory audit trail" },
+    "/booking_requests/{bookingId}": { "schema": "BookingRequest", "description": "Customer purchase and rental booking requests" },
+    "/booking_items/{itemId}": { "schema": "BookingRequest", "description": "Booking line items" },
+    "/rental_details/{rentalId}": { "schema": "BookingRequest", "description": "Rental dates and lifecycle state" },
+    "/quotations/{quotationId}": { "schema": "BookingRequest", "description": "Admin-issued quotations" },
+    "/payments/{paymentId}": { "schema": "BookingRequest", "description": "Payment records and verification status" },
+    "/payment_proofs/{proofId}": { "schema": "BookingRequest", "description": "Uploaded payment proof metadata" },
+    "/shipments/{shipmentId}": { "schema": "BookingRequest", "description": "Fulfilment and shipment tracking" },
+    "/notifications/{notificationId}": { "schema": "Notification", "description": "User-scoped notifications" },
+    "/booking_status_history/{historyId}": { "schema": "BookingRequest", "description": "Booking status audit trail" },
+    "/addresses/{addressId}": { "schema": "User", "description": "User-scoped delivery addresses" },
+    "/audit_logs/{logId}": { "schema": "User", "description": "Server-only admin audit logs" },
+    "/site_settings/{key}": { "schema": "Product", "description": "Server-managed company and payment settings" },
+    "/cart_items/{itemId}": { "schema": "BookingRequest", "description": "Session/user unified buy and rent cart items" },
+    "/uploaded_files/{fileId}": { "schema": "Product", "description": "Server-only uploaded files and payment proofs" },
+    "/_server_config/{configId}": { "schema": "User", "description": "Server-only signing configuration" }
+  }
+}

@@ -7,11 +7,24 @@ import firebaseConfig from "../firebase-applet-config.json";
 
 const pg = new PrismaClient();
 
+const projectId =
+  process.env.GOOGLE_CLOUD_PROJECT?.trim() ||
+  process.env.GCLOUD_PROJECT?.trim() ||
+  firebaseConfig.projectId ||
+  "ipixel-rental";
+const databaseId =
+  process.env.FIRESTORE_DATABASE_ID?.trim() ||
+  firebaseConfig.firestoreDatabaseId ||
+  "(default)";
+
 const app = initializeApp({
   credential: applicationDefault(),
-  projectId: firebaseConfig.projectId,
+  projectId,
 });
-const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+const db =
+  databaseId === "(default)"
+    ? getFirestore(app)
+    : getFirestore(app, databaseId);
 db.settings({ ignoreUndefinedProperties: true });
 
 function serializeValue(val: unknown): unknown {
@@ -57,7 +70,7 @@ async function copyCollection(
 
 async function main() {
   console.log(
-    `Migrating PostgreSQL -> Firestore Enterprise (${firebaseConfig.projectId} / ${firebaseConfig.firestoreDatabaseId})...`
+    `Migrating PostgreSQL -> Firestore Enterprise (${projectId} / ${databaseId})...`
   );
 
   await copyCollection("roles", await pg.role.findMany());

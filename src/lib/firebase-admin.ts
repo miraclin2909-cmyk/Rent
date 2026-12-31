@@ -16,10 +16,7 @@ function initAdminApp(): App {
     return globalForFirebase.fbAdminApp;
   }
 
-  const projectId =
-    process.env.GOOGLE_CLOUD_PROJECT ||
-    process.env.GCLOUD_PROJECT ||
-    firebaseConfig.projectId;
+  const projectId = getFirebaseProjectId();
 
   let app: App;
   try {
@@ -36,7 +33,12 @@ function initAdminApp(): App {
 
 export function getAdminDb(): Firestore {
   if (!globalForFirebase.fbAdminDb) {
-    const db = getFirestore(initAdminApp(), firebaseConfig.firestoreDatabaseId);
+    const app = initAdminApp();
+    const databaseId = getFirestoreDatabaseId();
+    const db =
+      databaseId === "(default)"
+        ? getFirestore(app)
+        : getFirestore(app, databaseId);
     db.settings({ ignoreUndefinedProperties: true });
     globalForFirebase.fbAdminDb = db;
   }
@@ -51,9 +53,18 @@ export function getAdminAuth(): Auth {
 }
 
 export function getFirestoreDatabaseId(): string {
-  return firebaseConfig.firestoreDatabaseId;
+  return (
+    process.env.FIRESTORE_DATABASE_ID?.trim() ||
+    firebaseConfig.firestoreDatabaseId ||
+    "(default)"
+  );
 }
 
 export function getFirebaseProjectId(): string {
-  return firebaseConfig.projectId;
+  return (
+    process.env.GOOGLE_CLOUD_PROJECT?.trim() ||
+    process.env.GCLOUD_PROJECT?.trim() ||
+    firebaseConfig.projectId ||
+    "ipixel-rental"
+  );
 }

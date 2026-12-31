@@ -1,6 +1,6 @@
 {
   "projects": {
-    "default": "abiding-crane-btpdm",
-    "production": "abiding-crane-btpdm"
+    "default": "ipixel-rental",
+    "production": "ipixel-rental"
   }
 }
